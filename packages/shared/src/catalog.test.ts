@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  ALL_FEATURES_FREE,
   PLANS,
   ADDONS,
   calculatePlanPrice,
@@ -12,34 +13,18 @@ import {
 } from "./catalog.ts";
 import { COMPATIBILITY_MATRIX } from "./compatibility.ts";
 
-test("catalog exposes exact INR pricing tiers", () => {
-  assert.deepEqual(
-    PLANS.map((p) => [p.id, p.monthlyInr]),
-    [
-      ["free", 0],
-      ["basic", 149],
-      ["premium", 349],
-      ["ultra", 699],
-      ["business", 1499],
-    ]
-  );
+test("all TrackSphere features are completely free with zero paid add-ons", () => {
+  assert.equal(ALL_FEATURES_FREE, true);
+  assert.equal(PLANS.length, 1);
+  assert.equal(PLANS[0].id, "free");
+  assert.equal(PLANS[0].monthlyInr, 0);
+  assert.equal(ADDONS.length, 0);
+  assert.equal(calculatePlanPrice(349, false), 0);
+  assert.equal(calculateMonthlyEquivalent(699, true), 0);
+  assert.equal(isAddonRedundantForPlan("advanced-ai", "free"), true);
 });
 
-test("annual billing applies 20% discount correctly", () => {
-  assert.equal(calculatePlanPrice(349, false), 349);
-  assert.equal(calculatePlanPrice(349, true), Math.round(349 * 12 * 0.8));
-  assert.equal(calculateMonthlyEquivalent(699, true), Math.round(699 * 0.8));
-  assert.equal(calculatePlanPrice(0, true), 0);
-});
-
-test("ultra plan prevents double-charging for included add-ons", () => {
-  assert.equal(isAddonRedundantForPlan("advanced-ai", "ultra"), true);
-  assert.equal(isAddonRedundantForPlan("extended-history", "ultra"), true);
-  assert.equal(isAddonRedundantForPlan("advanced-ai", "premium"), false);
-  assert.equal(ADDONS.some((a) => a.id === "white-label" && a.monthlyInr === 4999), true);
-});
-
-test("privacy, pause, revoke, SOS, and deletion are never paywalled", () => {
+test("privacy, pause, revoke, SOS, and deletion are always free", () => {
   for (const control of ["pause_sharing", "revoke_access", "unpair_device", "export_data", "delete_account", "essential_sos", "account_recovery"]) {
     assert.equal(canRevokeOrPause(control), true);
   }

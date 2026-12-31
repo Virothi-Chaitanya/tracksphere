@@ -5,11 +5,12 @@ const COLUMNS = [
   {
     title: "Product",
     links: [
+      { label: "Admin / Parent Portal", href: "/parent" },
+      { label: "Child / Client Portal", href: "/child" },
       { label: "Features", href: "/features" },
       { label: "GPS Tracking", href: "/gps-tracking" },
       { label: "Parental Controls", href: "/parental-controls" },
       { label: "Lost Phone Recovery", href: "/lost-phone-recovery" },
-      { label: "Pricing (INR)", href: "/pricing" },
       { label: "Interactive Demo", href: "/demo" },
     ],
   },

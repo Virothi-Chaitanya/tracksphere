@@ -82,10 +82,16 @@ export function SiteHeader() {
               </div>
             ))}
             <Link
-              href="/pricing"
+              href="/parent"
               className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-white"
             >
-              Pricing
+              Admin / Parent
+            </Link>
+            <Link
+              href="/child"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-white"
+            >
+              Child / Client
             </Link>
           </nav>
         </div>
@@ -99,16 +105,16 @@ export function SiteHeader() {
             Log in
           </Link>
           <Link
-            href="/demo"
+            href="/child"
             className="hidden rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-800 transition hover:bg-slate-50 md:inline-flex dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
           >
-            Explore Live Demo
+            Child / Client
           </Link>
           <Link
-            href="/dashboard"
+            href="/parent"
             className="inline-flex rounded-lg bg-blue-600 px-3.5 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700"
           >
-            Start Free
+            Admin / Parent
           </Link>
           <button
             type="button"
@@ -142,17 +148,17 @@ export function SiteHeader() {
               </div>
             ))}
             <div className="flex flex-wrap gap-2 border-t border-slate-200 pt-3 dark:border-slate-800">
-              <Link href="/pricing" onClick={() => setMobileOpen(false)} className="rounded-lg bg-slate-100 px-3 py-1.5 text-sm font-medium dark:bg-slate-900">
-                Pricing
+              <Link href="/parent" onClick={() => setMobileOpen(false)} className="rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white">
+                Admin / Parent
+              </Link>
+              <Link href="/child" onClick={() => setMobileOpen(false)} className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-medium text-white">
+                Child / Client
               </Link>
               <Link href="/demo" onClick={() => setMobileOpen(false)} className="rounded-lg bg-slate-100 px-3 py-1.5 text-sm font-medium dark:bg-slate-900">
                 Live Demo
               </Link>
               <Link href="/login" onClick={() => setMobileOpen(false)} className="rounded-lg bg-slate-100 px-3 py-1.5 text-sm font-medium dark:bg-slate-900">
                 Log in
-              </Link>
-              <Link href="/admin" onClick={() => setMobileOpen(false)} className="rounded-lg bg-slate-100 px-3 py-1.5 text-sm font-medium dark:bg-slate-900">
-                Admin Console
               </Link>
             </div>
           </div>

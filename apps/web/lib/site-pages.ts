@@ -76,7 +76,7 @@ export const SITE_PAGES: Record<string, SitePageSpec> = {
     slug: "business",
     category: "Solutions",
     title: "Business fleet & Android Enterprise platform",
-    subtitle: "From ₹1,499/month for 10 managed seats with SSO, signed webhooks, compliance policies, audit logs, and optional white-label branding.",
+    subtitle: "Free work-hour fleet management with SSO-ready architecture, signed webhooks, compliance policies, and audit logs.",
     highlights: [
       { heading: "Bulk provisioning", body: "Onboard teams via Android Enterprise zero-touch or disclosed QR enrollment with department roles." },
       { heading: "API & webhooks", body: "Export attendance, health metrics, and compliance events through signed HTTPS webhooks." },

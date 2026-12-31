@@ -29,6 +29,34 @@ export interface ConsentAuditItem {
   at: string;
 }
 
+export type ApprovalRequestType =
+  | "screen_share"
+  | "screenshot_request"
+  | "audio_video"
+  | "ring_locate"
+  | "check_in_request";
+
+export interface ApprovalRequest {
+  id: string;
+  deviceId: string;
+  deviceName: string;
+  type: ApprovalRequestType;
+  requestedBy: string;
+  note: string;
+  status: "pending" | "approved" | "denied" | "stopped";
+  createdAt: string;
+  respondedAt?: string;
+}
+
+export interface CheckInItem {
+  id: string;
+  deviceId: string;
+  deviceName: string;
+  status: "safe" | "delayed" | "help";
+  note: string;
+  at: string;
+}
+
 const SESSION_COOKIE = "ts_session";
 const secret = process.env.TRACKSPHERE_SESSION_SECRET || "dev-ephemeral-tracksphere-secret-change-in-prod";
 
@@ -39,6 +67,8 @@ interface GlobalStore {
   audit: ConsentAuditItem[];
   sos: { id: string; deviceId: string; note: string; at: string; status: string }[];
   deletions: { id: string; email: string; scope: string; at: string; status: string }[];
+  requests: ApprovalRequest[];
+  checkIns: CheckInItem[];
 }
 
 const globalRef = globalThis as unknown as { __tsStore?: GlobalStore };
@@ -66,10 +96,32 @@ function initStore(): GlobalStore {
     devices,
     pairing: new Map(),
     audit: [
-      { id: "init-1", actor: "System", action: "sandbox.initialized", target: "Demo dataset loaded", at: new Date().toISOString() },
+      { id: "init-1", actor: "System", action: "sandbox.initialized", target: "Demo dataset loaded (All features free)", at: new Date().toISOString() },
     ],
     sos: [],
     deletions: [],
+    requests: [
+      {
+        id: "req-demo-1",
+        deviceId: "dev-aarav",
+        deviceName: "Aarav's Pixel 8a",
+        type: "check_in_request",
+        requestedBy: "Parent / Admin Console",
+        note: "Let us know once you reach school safely.",
+        status: "pending",
+        createdAt: new Date(Date.now() - 1000 * 60 * 6).toISOString(),
+      },
+    ],
+    checkIns: [
+      {
+        id: "chk-demo-1",
+        deviceId: "dev-kabir",
+        deviceName: "Kabir's Galaxy S24",
+        status: "safe",
+        note: "Reached Home — Koramangala safely.",
+        at: new Date(Date.now() - 1000 * 60 * 12).toISOString(),
+      },
+    ],
   };
   return globalRef.__tsStore;
 }

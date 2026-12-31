@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { Brand } from "@/components/Brand";
-import { formatInr } from "@tracksphere/shared";
 
 interface Metrics {
   note: string;
@@ -54,7 +53,7 @@ export default function AdminPage() {
             Privacy-by-design operator boundary
           </div>
           <p className="mt-1">
-            Admin operators see aggregate platform health, billing metrics, abuse queue counts, and redacted audit events only. Customer GPS coordinates, SMS, calls, media, and personal vaults are inaccessible here.
+            Admin operators see aggregate platform health, usage metrics, abuse queue counts, and redacted audit events only. Customer GPS coordinates, SMS, calls, media, and personal vaults are inaccessible here.
           </p>
         </div>
 
@@ -64,8 +63,8 @@ export default function AdminPage() {
             { label: "Active Consented Devices", value: metrics?.activeDevices ?? "—" },
             { label: "Paused / Revoked Devices", value: metrics?.pausedDevices ?? "—" },
             { label: "Pending Pairing Codes", value: metrics?.pendingPairingCodes ?? "—" },
-            { label: "Sample MRR (Demo)", value: metrics ? formatInr(metrics.mrrInrSample) : "—" },
-            { label: "Sample ARR (Demo)", value: metrics ? formatInr(metrics.arrInrSample) : "—" },
+            { label: "Access Tier", value: "100% Free" },
+            { label: "Paid Add-Ons", value: "Disabled (All Included)" },
             { label: "SOS Incidents Logged", value: metrics?.sosIncidents ?? "—" },
             { label: "Deletion Requests", value: metrics?.deletionRequests ?? "—" },
           ].map((stat) => (

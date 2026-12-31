@@ -53,7 +53,7 @@ import {
   YAxis,
 } from "recharts";
 import type { DeviceRecord } from "@tracksphere/shared";
-import { CAPABILITY_STATE_META, COMPATIBILITY_MATRIX, PLANS, formatInr } from "@tracksphere/shared";
+import { CAPABILITY_STATE_META, COMPATIBILITY_MATRIX } from "@tracksphere/shared";
 import {
   DEMO_ALERTS,
   DEMO_APP_USAGE,
@@ -120,7 +120,7 @@ const NAV_GROUPS: { group: string; items: { key: NavKey; label: string; icon: ty
     items: [
       { key: "business", label: "Business Fleet", icon: Building2 },
       { key: "reports", label: "Reports & Insights", icon: BarChart3 },
-      { key: "account", label: "Account & Billing", icon: UserCog },
+      { key: "account", label: "Account & Privacy", icon: UserCog },
     ],
   },
 ];
@@ -719,7 +719,7 @@ export function DashboardApp() {
               <div className="grid gap-4 md:grid-cols-3">
                 {[
                   { title: "Request Screenshot", desc: "Sends a visible prompt to the phone user. Image is shared only if approved.", icon: Camera, btn: "Request Approval" },
-                  { title: "WebRTC Screen Share", desc: "Time-limited session (30 min/day on Premium) with persistent notification and Stop button.", icon: MonitorSmartphone, btn: remoteActive ? "Stop Demo Session" : "Request Screen Session" },
+                  { title: "WebRTC Screen Share", desc: "Time-limited session (up to 120 min/day, free) with persistent notification and Stop button.", icon: MonitorSmartphone, btn: remoteActive ? "Stop Demo Session" : "Request Screen Session" },
                   { title: "Two-Way Audio / Video", desc: "Local user controls camera & mic activation. Separate consent required for recording.", icon: Video, btn: "Send Invite" },
                 ].map((card) => (
                   <div key={card.title} className="ts-card flex flex-col p-5">
@@ -885,21 +885,26 @@ export function DashboardApp() {
             </div>
           )}
 
-          {/* ACCOUNT & BILLING */}
+          {/* ACCOUNT & PRIVACY */}
           {active === "account" && (
             <div className="space-y-5">
               <div>
-                <h1 className="text-xl font-bold text-slate-900 dark:text-white">Account, Billing &amp; Privacy Rights</h1>
-                <p className="text-xs text-slate-500">Pause, revoke, unpair, export, account deletion, recovery, and essential SOS are always free.</p>
+                <h1 className="text-xl font-bold text-slate-900 dark:text-white">Account, Free Access &amp; Privacy Rights</h1>
+                <p className="text-xs text-slate-500">All TrackSphere features are completely free with no subscriptions or paywalls.</p>
               </div>
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="ts-card p-5">
-                  <h2 className="text-sm font-semibold">Current Entitlement Tier (Sandbox)</h2>
-                  <div className="mt-2 text-2xl font-bold">{PLANS[2].name} — {formatInr(PLANS[2].monthlyInr)}/mo</div>
-                  <p className="mt-1 text-xs text-slate-500">5 devices · 90 days history · 50 zones · 5 GB vault · 30 screen-share min/day</p>
-                  <Link href="/pricing" className="mt-4 inline-flex rounded-lg border border-slate-300 px-3.5 py-2 text-xs font-semibold hover:bg-slate-50 dark:border-slate-700">
-                    View INR Plans &amp; Add-ons
-                  </Link>
+                  <h2 className="text-sm font-semibold">Access Status</h2>
+                  <div className="mt-2 text-2xl font-bold text-emerald-600 dark:text-emerald-400">Free — All Features Included</div>
+                  <p className="mt-1 text-xs text-slate-500">No credit card, trial limits, or paid add-ons required.</p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <Link href="/parent" className="inline-flex rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700">
+                      Admin / Parent Portal
+                    </Link>
+                    <Link href="/child" className="inline-flex rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700">
+                      Child / Client Portal
+                    </Link>
+                  </div>
                 </div>
                 <div className="ts-card space-y-3 p-5">
                   <h2 className="flex items-center gap-1.5 text-sm font-semibold"><ShieldCheck className="h-4 w-4 text-emerald-500" /> Data Rights (DPDP &amp; GDPR Ready)</h2>
