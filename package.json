@@ -1,0 +1,19 @@
+{
+  "name": "tracksphere",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/*",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@tracksphere/web",
+    "build": "npm run build --workspace=@tracksphere/web",
+    "start": "npm run start --workspace=@tracksphere/web",
+    "typecheck": "npm run typecheck --workspace=@tracksphere/web",
+    "test": "node --experimental-strip-types --test packages/shared/src/catalog.test.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

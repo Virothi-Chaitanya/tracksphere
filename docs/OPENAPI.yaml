@@ -1,0 +1,44 @@
+openapi: 3.1.0
+info:
+  title: TrackSphere API
+  version: 1.0.0
+  description: Consent-first family safety, personal cloud backup, remote assistance, and enterprise device management API.
+paths:
+  /api/health:
+    get:
+      summary: Service health status
+      responses:
+        "200":
+          description: Service healthy
+  /api/auth:
+    get:
+      summary: Inspect current HMAC-signed session
+    post:
+      summary: Register, sign in, or log out
+  /api/devices:
+    get:
+      summary: List authorized devices (hides locations when paused or revoked)
+    post:
+      summary: Create/redeem single-use expiring pairing codes or pause/resume/revoke sharing
+  /api/locations:
+    get:
+      summary: Read consented location fix
+    post:
+      summary: Submit location sample (returns 403 if device paused or revoked)
+  /api/geofences:
+    get:
+      summary: List geofence zones
+  /api/sos:
+    post:
+      summary: Trigger SOS incident log with emergency disclaimer
+  /api/billing:
+    get:
+      summary: Retrieve single INR plan and add-on catalog
+    post:
+      summary: Calculate server-verified sandbox quote without double-charging
+  /api/privacy:
+    post:
+      summary: Queue data or account deletion request
+  /api/admin/metrics:
+    get:
+      summary: Aggregate-only platform operator metrics (no raw user locations)
