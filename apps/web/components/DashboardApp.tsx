@@ -235,6 +235,7 @@ export function DashboardApp() {
             <X className="h-4 w-4" />
           </button>
         </div>
+        <Link href="/parent" className="block px-5 py-3 text-sm font-semibold text-cyan-300">Parent tools →</Link>
 
         <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4" aria-label="Dashboard modules">
           {NAV_GROUPS.map((group) => (
