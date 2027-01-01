@@ -78,3 +78,15 @@
 .console .module .ts-card{background:white;color:#354150}
 .console .module .ts-card h2{color:#354150}
 @media(max-width:640px){.console .trail small{display:none}.consoleTop>a:first-child{font-size:16px;margin-right:0}.console .desk{padding:10px}}
+
+.console .panel p,.portal .panel p{margin:14px 0;line-height:1.65}
+.console .panel small,.console .panel strong,.portal .row small{display:block}
+.console .panel button:not(.btn){font-weight:600;color:#106792}
+.console .btn.secondary,.portal .btn.secondary{background:#e9f3fa;color:#155a87}
+.console .backupCode code{overflow-wrap:anywhere}
+.portal .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #dbe2e7}
+.portal .row input{border:1px solid #bbb;margin-left:auto;padding:8px;width:120px}
+.portal .btn{background:#1978ac;color:white;border-radius:5px;padding:10px;margin-top:10px}
+.portal .panel{padding:18px;border:1px solid #dde6ec}
+.portal .panel h2{font-weight:650}
+.portal button,.helpSession button{cursor:pointer}

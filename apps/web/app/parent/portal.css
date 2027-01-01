@@ -1,0 +1,50 @@
+.portal{min-height:100vh;display:flex;flex-direction:column;background:#fff;color:#303942;--sky:#087cb5;--ink:#303942;--muted:#526478;--line:#dbe2e7;--bg:white;--pale:#f6f8fa;--blue:#087cb5;color-scheme:light}
+.portal .bound{width:min(1390px,88%);margin-inline:auto}
+.portal .bound:not(main),.portalLinks,.utility span,.utility a,.portalFoot a,.portalForm .submit,.inputLine,.inputLine span,.inputLine button,.agreement{display:flex;align-items:center}
+.utility{background:#2c343a;color:white;font-size:14px}
+.utility .bound{height:54px;gap:6px}
+.utility span{gap:8px;margin-right:auto}
+.utility a{background:#22292e;padding:7px 18px;border-radius:4px;gap:12px;font-weight:550}
+.utility a:hover{background:#087cb5;color:white}
+.portalHeader .bound{justify-content:space-between;min-height:98px}
+.portalHeader .brand{font-size:34px;font-weight:650}
+.portalHeader .brand span{font-weight:350}
+.portalHeader button{display:none}
+.portalLinks{gap:clamp(17px,2.1vw,40px);font-size:clamp(15px,1.2vw,20px);font-weight:400}
+.crumb{background:#f8f8f8;border-block:1px solid #eee;color:#59687a}
+.crumb .bound{height:44px;gap:12px;font-size:14px}
+.crumb a,.portalForm a,.portalFoot a:hover{color:var(--sky)}
+.portalForm a:hover{text-decoration:underline}
+.portal main{flex:1;padding:clamp(30px,4vw,64px) 0 76px}
+.portal main>h1{text-transform:uppercase;border-bottom:1px solid #ddd;font-size:29px;padding-bottom:14px;letter-spacing:-.02em;font-weight:650}
+.portalForm{max-width:788px;margin:18px auto 0;padding:44px 38px;background:#f9f9fa;color:#526478;border-radius:12px}
+.entry+.entry{margin-top:20px}
+.inputLine{position:relative}
+.inputLine span,.inputLine button{justify-content:center;color:#485663;width:46px;height:50px}
+.inputLine span{background:#eee;border:1px solid #ddd;border-right:none;border-radius:5px 0 0 5px;flex:none}
+.inputLine input,.inputLine select{border:1px solid #c8d0d7;background:#fff;color:#273240;border-radius:0 5px 5px 0;height:50px;padding:0 46px 0 15px;width:100%;min-width:0;font-size:17px}
+.inputLine input::placeholder{color:#687787}
+.inputLine input[aria-invalid=true]{border-color:#db3748}
+.inputLine button{position:absolute;right:0}
+.portalForm small,.portalForm [role=alert]{color:#b92537;margin-top:5px;font-size:14px}
+.portalForm p{font-size:14px;margin-top:12px}
+.portalForm .submit{background:#147eb8;border-radius:4px;color:white;font-weight:600;font-size:17px;gap:18px;margin:22px 0 0 auto;padding:10px 25px}
+.portalForm .submit:hover{background:#106792}
+.portalForm .submit:disabled{opacity:.6}
+.agreement{gap:11px;margin:18px 0 0;font-size:17px}
+.agreement input{width:16px;height:16px;flex:none}
+.switch{text-align:right;margin-top:14px;border-top:1px solid #ddd;padding-top:18px;font-size:14px;line-height:1.95}
+.portalFoot{background:#f6f7f8;color:#475461}
+.portalFoot .bound{gap:24px;padding:22px 0;font-size:14px;flex-wrap:wrap}
+.portalFoot a{gap:7px}
+.portalFoot a:first-child{margin-right:auto}
+.cookieNote{background:#232323;color:white;font-size:15px}
+.cookieNote .bound{padding:20px 0;gap:20px;justify-content:space-between}
+.cookieNote a{color:#5bcdff}
+.cookieNote button{background:#f7d809;color:#272700;border-radius:6px;padding:9px 45px}
+.portal .inner{padding:0}
+.familyInfo{margin-bottom:25px;overflow-wrap:anywhere}
+.backupCode{padding:20px;background:#fff7dc;border:1px solid #f5d88e;border-radius:12px}
+.backupCode code{display:block;font-size:17px;margin:12px 0}
+@media(max-width:940px){.portalHeader .bound{flex-wrap:wrap;min-height:74px}.portalHeader .brand{font-size:26px}.portalHeader button{display:block}.portalLinks{display:none}.portalLinks.expanded{display:grid;width:100%;gap:12px;padding-bottom:18px}}
+@media(max-width:600px){.portal .bound{width:92%}.utility span{font-size:12px}.utility a{font-size:13px;padding:7px 10px;gap:5px}.portalForm{padding:24px 14px}.portal main>h1{font-size:24px}.agreement{font-size:15px}.portalFoot .bound{gap:12px;font-size:12px}.cookieNote .bound{font-size:13px;gap:10px}.cookieNote button{padding:8px 17px}.inputLine input{font-size:16px;padding-left:10px}.portal main{padding-bottom:36px}.portalForm .submit{font-size:16px}.utility span svg{display:none}}

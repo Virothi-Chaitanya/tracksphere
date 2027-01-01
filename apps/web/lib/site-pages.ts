@@ -174,7 +174,9 @@ export const SITE_PAGES: Record<string, SitePageSpec> = {
     subtitle: "Draft privacy terms aligned with India's Digital Personal Data Protection (DPDP) Act and EU GDPR principles.",
     highlights: [
       { heading: "Purpose limitation & minimization", body: "Telemetry is collected solely for consented purposes with explicit recipient lists and configurable retention windows." },
-      { heading: "Data principal rights", body: "Rights to access, export, correction, consent withdrawal, and erasure are implemented directly inside the Account dashboard." },
+      {heading:"Family accounts",body:"Private storage contains your Gmail identifier, acceptance time, password and recovery verifiers, pairing and session information, latest check-in and shared battery status. Gmail ownership is unverified. The phone can stay linked for 30 days. You can pause sharing or disconnect."},
+      {heading:"Temporary location",body:"The latest approved position and accuracy are available for at most 90 seconds in a session lasting up to 15 minutes. Stop clears the reading. Expired readings are cleared on a later write."},
+      {heading:"Support invitations",body:"The first holder of an unused link can connect. Connection details can include network addresses and are stored until stop or a write after expiry. Sessions expire within ten minutes. Chat, chosen files and optional screen video travel directly to the other browser. A recipient can save copies. Local file previews stay in your browser."},
     ],
     notice: "Draft for professional legal review. Not legal advice and does not represent verified regulatory compliance.",
   },

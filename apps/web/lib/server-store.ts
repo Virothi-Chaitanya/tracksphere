@@ -57,7 +57,7 @@ export interface CheckInItem {
   at: string;
 }
 
-const SESSION_COOKIE = "ts_session";
+const SESSION_COOKIE = "ts_preview_session";
 const secret = process.env.TRACKSPHERE_SESSION_SECRET || "dev-ephemeral-tracksphere-secret-change-in-prod";
 
 interface GlobalStore {
