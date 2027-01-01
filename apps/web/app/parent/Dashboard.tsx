@@ -51,10 +51,7 @@ export default function Dashboard({data,children,signOut,brand,notice,recovery}:
  page==="Schedule restriction"?<Schedule/>:
  page==="SMS Commands"?<Compose/>:
  page==="Clipboard"?<ClipboardTool/>:
- <><LocalFiles page={page} rules={page==="History"?domains:page==="Call data"?numbers:[]}/>
- <details className="mt-6 border-t pt-4"><summary className="cursor-pointer font-semibold">Receive a file from another device</summary>
- <p>Invite the sender, then choose Join with text only on their device. After they send the selected file, save it and use Choose files above.</p>
- <Support enabled={!!device?.paired&&!device.paused}/></details></>}
+ <LocalFiles page={page} enabled={!!device?.paired&&!device.paused} rules={page==="History"?domains:page==="Call data"?numbers:[]}/>}
  </section>}
  <p role="status">{notice}</p></div>
  <div className="consoleBottom"><a href="/parent/preview">Demo devices</a><a href="/">Home</a><a href="/features">Features</a><a href="/download">Installation Guide</a><a href="/faq">FAQ / Help</a><a href="/privacy">Privacy</a></div>
@@ -65,7 +62,7 @@ function ClipboardTool(){
  const [text,setText]=useState(""),[feedback,notify]=useState("");
  return <><p>Enter non-sensitive text to copy on this device. TrackSphere never reads the phone’s clipboard.</p><textarea rows={5} maxLength={2000} placeholder="Text to copy" value={text} onChange={e=>setText(e.target.value)}/><button className="dashBtn" disabled={!text} onClick={async()=>{try{await navigator.clipboard.writeText(text);notify("Copied on this device.")}catch{notify("Clipboard permission unavailable.")}}}>Copy text</button> <button onClick={()=>{setText("");notify("")}}>Clear</button><p>{feedback}</p></>;
 }
-function LocalFiles({page,rules}:{page:string,rules:string[]}){
+function LocalFiles({page,rules,enabled}:{page:string,rules:string[],enabled:boolean}){
  const [files,set]=useState<File[]>([]),[selected,pick]=useState(0),[q,query]=useState(""),[content,read]=useState(""),[url,preview]=useState("");
  const f=files[selected],pictures=page==="Pictures"||page==="Screenshot";
  const media=f&&/^(image\/(png|jpeg|webp|gif)|video\/(webm|mp4)|audio\/(mpeg|ogg|wav))$/.test(f.type);
@@ -88,5 +85,11 @@ function LocalFiles({page,rules}:{page:string,rules:string[]}){
  <b>{f.name}</b> · {Math.ceil(f.size/1024)} KB
  {url&&<a download={f.name} href={url}> · Save a copy</a>}
  {media&&url?(f.type.startsWith("image")?<img src={url} alt={f.name}/>:f.type.startsWith("video")?<video controls src={url}/>:<audio controls src={url}/>):<><label className="searchBox"><Search size={16}/><input placeholder={page==="SMS alerts"?"Search keyword":"Search this file"} value={q} onChange={e=>query(e.target.value)}/></label><Records key={selected} text={content} name={f.name} q={q} rules={rules} page={page}/></>}
- </div></div>}</>
+ </div></div>}
+ <details className="mt-6 border-t pt-4"><summary className="cursor-pointer font-semibold">Receive a file from another device</summary>
+ <p>Share the invitation privately. The sender can join with text only and choose a file. Open the received file here without saving it first.</p>
+ <Support enabled={enabled} onOpen={file=>{
+  set(old=>[file,...old]);pick(0);read("");preview("");query("");
+  window.scrollTo(0,0);
+ }}/></details></>
 }

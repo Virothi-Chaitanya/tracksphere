@@ -2,6 +2,26 @@
 import {useEffect,useRef,useState} from "react";
 
 const allowed=(name:string)=>/^[a-z0-9 _().-]+\.(?:png|jpe?g|webp|txt|csv|json|tsv|ics|vcf|xml)$/i.test(name);
+async function prepare(file:File){
+ if(!file.size||!allowed(file.name)||file.name.length>255)throw Error("Choose a supported file with a simple filename.");
+ if(file.size<=2000000)return file;
+ if(file.size>25000000||!/[.](png|jpe?g|webp)$/i.test(file.name))throw Error("Choose a photo up to 25 MB or an export up to 2 MB.");
+ const source=await createImageBitmap(file);
+ try{
+  const canvas=document.createElement("canvas");
+  const ratio=Math.min(1,1920/Math.max(source.width,source.height));
+  canvas.width=Math.max(1,Math.round(source.width*ratio));
+  canvas.height=Math.max(1,Math.round(source.height*ratio));
+  const ctx=canvas.getContext("2d")!;
+  ctx.fillStyle="white";ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(source,0,0,canvas.width,canvas.height);
+  for(const quality of [.86,.68,.48]){
+   const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,"image/jpeg",quality));
+   if(blob&&blob.size<=2000000)return new File([blob],file.name.split(".")[0].slice(0,200)+"-resized.jpg",{type:"image/jpeg"});
+  }
+  throw Error("Select a smaller image.");
+ }finally{source.close()}
+}
 async function request(action:string,params:object,guest:boolean){
  const response=await fetch("/api/account",{method:"POST",credentials:guest?"omit":"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...params}),signal:AbortSignal.timeout(12000),keepalive:["leave","supportStop"].includes(action)});
  const result=await response.json();
@@ -13,11 +33,11 @@ async function gather(pc:RTCPeerConnection){
  for(let i=0;i<40&&pc.iceGatheringState!=="complete";i++)await new Promise(r=>setTimeout(r,100));
  return pc.localDescription!.sdp;
 }
-export default function Support({guest=false,enabled=true}:{guest?:boolean,enabled?:boolean}){
+export default function Support({guest=false,enabled=true,onOpen}:{guest?:boolean,enabled?:boolean,onOpen?:(file:File)=>void}){
  const [status,report]=useState(""),[link,setLink]=useState(""),[active,setActive]=useState(false),[connected,connect]=useState(false);
  const [draft,write]=useState(""),[messages,setMessages]=useState<string[]>([]),[sharing,show]=useState(false),[until,expires]=useState(0);
 
- const [outgoing,select]=useState<File>(),[received,receive]=useState<{name:string,url:string}>(),[sending,busy]=useState(false);
+ const [outgoing,select]=useState<File>(),[received,receive]=useState<{name:string,url:string,file:File}>(),[sending,busy]=useState(false);
  const objectUrl=useRef("");
  function discard(){if(objectUrl.current)URL.revokeObjectURL(objectUrl.current);objectUrl.current="";receive(undefined)}
  async function transfer(){
@@ -86,7 +106,9 @@ export default function Support({guest=false,enabled=true}:{guest?:boolean,enabl
     if(incoming.offset===incoming.size){
      discard();
      objectUrl.current=URL.createObjectURL(new Blob([incoming.bytes],{type:"application/octet-stream"}));
-     receive({name:incoming.name,url:objectUrl.current});
+     const ext=incoming.name.split(".").pop()!.toLowerCase();
+     const type=({jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp"} as Record<string,string>)[ext]||"application/octet-stream";
+     receive({name:incoming.name,url:objectUrl.current,file:new File([incoming.bytes],incoming.name,{type})});
      log("Received file · "+incoming.name);incoming=undefined;
     }
    };
@@ -153,15 +175,22 @@ export default function Support({guest=false,enabled=true}:{guest?:boolean,enabl
  <form onSubmit={e=>{e.preventDefault();if(draft.trim()&&channel.current?.readyState==="open"){channel.current.send(JSON.stringify({text:draft}));log("You · "+draft);write("")}}}><input aria-label="Message" placeholder="Type a message" maxLength={1000} value={draft} onChange={e=>write(e.target.value)}/><button disabled={!draft.trim()}>Send</button></form>
 
  <details><summary>Share a picture or export</summary>
- <p>Choose a picture, text, CSV, TSV, JSON, XML, vCard or calendar file up to 2 MB. Use a simple filename. Share only material you have permission to send.</p>
- <input type="file" aria-label="File to share" disabled={sending} onChange={e=>{
+ <p>Choose an export up to 2 MB or a PNG, JPEG or WebP photo up to 25 MB. Larger photos are resized locally to JPEG before you send them. Use a simple filename. Share only material you have permission to send.</p>
+ <input type="file" aria-label="File to share" disabled={sending} onChange={async e=>{
   const f=e.target.files?.[0];e.target.value="";
-  if(f&&allowed(f.name)&&f.size>0&&f.size<=2000000)select(f);
-  else{select(undefined);report("Choose a supported file up to 2 MB.")}
+  select(undefined);
+  if(!f)return;
+  const peer=channel.current;
+  busy(true);
+  try{
+   const ready=await prepare(f);
+   if(peer===channel.current){select(ready);report("Ready to send · "+Math.ceil(ready.size/1000)+" KB")}
+  }catch(err){if(peer===channel.current)report(err instanceof Error?err.message:"Could not read this file.")}
+  finally{busy(false)}
  }}/>
  {outgoing&&<button disabled={sending} onClick={transfer}>{sending?"Sending…":"Send file · "+outgoing.name}</button>}
  </details>
- {received&&<p>Only save files you expect. <a className="underline" href={received.url} download={received.name}>Save {received.name}</a> <button onClick={discard}>Discard</button></p>}
+ {received&&<p>Only open files you expect. {onOpen&&<button onClick={()=>{onOpen(received.file);discard()}}>Open in dashboard</button>} <a className="underline" href={received.url} download={received.name}>Save {received.name}</a> <button onClick={discard}>Discard</button></p>}
  </>}
  </div>
 }
